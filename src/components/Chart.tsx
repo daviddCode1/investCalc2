@@ -87,12 +87,12 @@ export const Chart: React.FC<ChartProps> = ({ results }) => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-md">
+    <div className="bg-white p-3 rounded-lg shadow">
       {/* Chart title */}
-      <h3 className="text-xl font-bold text-gray-800 mb-4">Portfolio Growth Over Time</h3>
+      <h3 className="text-base font-bold text-gray-800 mb-2">Portfolio Growth</h3>
 
       {/* Responsive container ensures chart resizes with window */}
-      <ResponsiveContainer width="100%" height={400}>
+      <ResponsiveContainer width="100%" height={280}>
         <LineChart
           data={chartData} // Pass transformed data to chart
           margin={{ top: 5, right: 30, left: 20, bottom: 5 }} // Chart margins
@@ -120,8 +120,9 @@ export const Chart: React.FC<ChartProps> = ({ results }) => {
           {/* Legend explaining line colors */}
           <Legend
             verticalAlign="top" // Position at top
-            height={36} // Height of legend area
+            height={28} // Height of legend area
             iconType="line" // Use line icons (not squares)
+            wrapperStyle={{ fontSize: '11px' }} // Smaller font
           />
 
           {/* Line for nominal value */}
@@ -158,15 +159,6 @@ export const Chart: React.FC<ChartProps> = ({ results }) => {
           />
         </LineChart>
       </ResponsiveContainer>
-
-      {/* Chart explanation */}
-      <div className="mt-4 text-sm text-gray-600">
-        <p>
-          <strong>Nominal Value</strong> shows the face value in future pounds.
-          <strong className="ml-3">Real Value</strong> adjusts for inflation to show purchasing power in today's money.
-          <strong className="ml-3">Contributions</strong> shows the cumulative amount you've invested.
-        </p>
-      </div>
     </div>
   );
 };

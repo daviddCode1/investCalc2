@@ -73,111 +73,105 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results, isGIA }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       {/* === Summary Cards Section === */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
         {/* Final Value (Nominal) Card */}
-        <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium opacity-90">Final Value (Nominal)</h3>
-            <TrendingUp className="w-5 h-5 opacity-75" />
+        <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-3 rounded-lg shadow">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-xs font-medium opacity-90">Final (Nominal)</h3>
+            <TrendingUp className="w-4 h-4 opacity-75" />
           </div>
           {/* Large display of final nominal value */}
-          <p className="text-3xl font-bold">{formatCurrency(results.final_value_nominal)}</p>
-          <p className="text-xs opacity-75 mt-1">Future pounds</p>
+          <p className="text-xl font-bold">{formatCurrency(results.final_value_nominal)}</p>
         </div>
 
         {/* Final Value (Real) Card */}
-        <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium opacity-90">Final Value (Real)</h3>
-            <Wallet className="w-5 h-5 opacity-75" />
+        <div className="bg-gradient-to-br from-green-500 to-green-600 text-white p-3 rounded-lg shadow">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-xs font-medium opacity-90">Final (Real)</h3>
+            <Wallet className="w-4 h-4 opacity-75" />
           </div>
           {/* Large display of final real value */}
-          <p className="text-3xl font-bold">{formatCurrency(results.final_value_real)}</p>
-          <p className="text-xs opacity-75 mt-1">Today's purchasing power</p>
+          <p className="text-xl font-bold">{formatCurrency(results.final_value_real)}</p>
         </div>
 
         {/* Total Contributions Card */}
-        <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium opacity-90">Total Contributions</h3>
-            <Landmark className="w-5 h-5 opacity-75" />
+        <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-3 rounded-lg shadow">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-xs font-medium opacity-90">Contributions</h3>
+            <Landmark className="w-4 h-4 opacity-75" />
           </div>
           {/* Large display of total contributions */}
-          <p className="text-3xl font-bold">{formatCurrency(results.total_contributions)}</p>
-          <p className="text-xs opacity-75 mt-1">Your total investment</p>
+          <p className="text-xl font-bold">{formatCurrency(results.total_contributions)}</p>
         </div>
 
         {/* Total Fees Card */}
-        <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium opacity-90">Total Fees</h3>
-            <Receipt className="w-5 h-5 opacity-75" />
+        <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-3 rounded-lg shadow">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-xs font-medium opacity-90">Fees</h3>
+            <Receipt className="w-4 h-4 opacity-75" />
           </div>
           {/* Large display of total fees */}
-          <p className="text-3xl font-bold">{formatCurrency(results.total_fees)}</p>
-          <p className="text-xs opacity-75 mt-1">Management fees paid</p>
+          <p className="text-xl font-bold">{formatCurrency(results.total_fees)}</p>
         </div>
 
         {/* Total Taxes Card (only show if GIA) */}
         {isGIA && (
-          <div className="bg-gradient-to-br from-red-500 to-red-600 text-white p-6 rounded-lg shadow-lg">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium opacity-90">Total Taxes</h3>
-              <Receipt className="w-5 h-5 opacity-75" />
+          <div className="bg-gradient-to-br from-red-500 to-red-600 text-white p-3 rounded-lg shadow">
+            <div className="flex items-center justify-between mb-1">
+              <h3 className="text-xs font-medium opacity-90">Taxes</h3>
+              <Receipt className="w-4 h-4 opacity-75" />
             </div>
             {/* Large display of total taxes */}
-            <p className="text-3xl font-bold">{formatCurrency(results.total_taxes)}</p>
-            <p className="text-xs opacity-75 mt-1">Dividend + CGT</p>
+            <p className="text-xl font-bold">{formatCurrency(results.total_taxes)}</p>
           </div>
         )}
 
         {/* CAGR Card */}
-        <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 text-white p-6 rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium opacity-90">Effective CAGR</h3>
-            <TrendingUp className="w-5 h-5 opacity-75" />
+        <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 text-white p-3 rounded-lg shadow">
+          <div className="flex items-center justify-between mb-1">
+            <h3 className="text-xs font-medium opacity-90">CAGR</h3>
+            <TrendingUp className="w-4 h-4 opacity-75" />
           </div>
           {/* Large display of CAGR */}
-          <p className="text-3xl font-bold">
+          <p className="text-xl font-bold">
             {results.cagr !== null ? formatPercentage(results.cagr) : 'N/A'}
           </p>
-          <p className="text-xs opacity-75 mt-1">Compound annual growth</p>
         </div>
       </div>
 
       {/* === Year-by-Year Table Section === */}
-      <div className="bg-white p-6 rounded-lg shadow-md">
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-bold text-gray-800">Year-by-Year Breakdown</h3>
+      <div className="bg-white p-3 rounded-lg shadow">
+        <div className="flex justify-between items-center mb-2">
+          <h3 className="text-base font-bold text-gray-800">Year-by-Year</h3>
           {/* Export to CSV button */}
           <button
             onClick={exportToCSV}
-            className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors duration-200 text-sm font-medium"
+            className="flex items-center gap-1 px-2 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs font-medium"
           >
-            <Download className="w-4 h-4" />
-            Export CSV
+            <Download className="w-3 h-3" />
+            CSV
           </button>
         </div>
 
-        {/* Scrollable table container */}
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        {/* Scrollable table container with max height */}
+        <div className="overflow-auto max-h-64">
+          <table className="min-w-full divide-y divide-gray-200 text-xs">
+            <thead className="bg-gray-50 sticky top-0">
               <tr>
                 {/* Table headers */}
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Start Value</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Contributions</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Growth</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Fees</th>
+                <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">Yr</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">Start</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">Contrib</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">Growth</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">Fees</th>
                 {/* Only show taxes column if GIA */}
                 {isGIA && (
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Taxes</th>
+                  <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">Taxes</th>
                 )}
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">End (Nominal)</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">End (Real)</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">End (Nom)</th>
+                <th className="px-2 py-1 text-right text-xs font-medium text-gray-500">End (Real)</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -185,44 +179,28 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ results, isGIA }
               {results.yearly.map((year) => (
                 <tr key={year.year} className="hover:bg-gray-50">
                   {/* Year number */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">{year.year}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs font-medium text-gray-900">{year.year}</td>
                   {/* Start value */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-gray-700">{formatCurrency(year.start_value)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right text-gray-700">{formatCurrency(year.start_value)}</td>
                   {/* Contributions */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-gray-700">{formatCurrency(year.contributions)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right text-gray-700">{formatCurrency(year.contributions)}</td>
                   {/* Growth */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-green-600">{formatCurrency(year.gross_growth)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right text-green-600">{formatCurrency(year.gross_growth)}</td>
                   {/* Fees */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-red-600">-{formatCurrency(year.fees)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right text-red-600">-{formatCurrency(year.fees)}</td>
                   {/* Taxes (only if GIA) */}
                   {isGIA && (
-                    <td className="px-4 py-3 whitespace-nowrap text-sm text-right text-red-600">-{formatCurrency(year.taxes)}</td>
+                    <td className="px-2 py-1 whitespace-nowrap text-xs text-right text-red-600">-{formatCurrency(year.taxes)}</td>
                   )}
                   {/* End value nominal */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right font-semibold text-gray-900">{formatCurrency(year.end_value_nominal)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right font-semibold text-gray-900">{formatCurrency(year.end_value_nominal)}</td>
                   {/* End value real */}
-                  <td className="px-4 py-3 whitespace-nowrap text-sm text-right font-semibold text-blue-600">{formatCurrency(year.end_value_real)}</td>
+                  <td className="px-2 py-1 whitespace-nowrap text-xs text-right font-semibold text-blue-600">{formatCurrency(year.end_value_real)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </div>
-
-      {/* === Assumptions Section === */}
-      <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
-        <h3 className="text-lg font-semibold text-gray-800 mb-3">Assumptions & Simplifications</h3>
-        <ul className="space-y-2">
-          {/* Map through assumptions to create list items */}
-          {results.assumptions.map((assumption, index) => (
-            <li key={index} className="text-sm text-gray-700 flex items-start">
-              {/* Bullet point */}
-              <span className="text-blue-600 mr-2">•</span>
-              {/* Assumption text */}
-              <span>{assumption}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   );
