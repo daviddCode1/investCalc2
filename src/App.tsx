@@ -2,9 +2,10 @@
  * Main App Component
  * Orchestrates the entire UK Investment Calculator application
  * Manages state and coordinates between input form, calculation, and results display
+ * Features real-time auto-calculation for instant feedback
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CalculatorInputs, CalculatorOutputs } from './types';
 import { simulate } from './calculator';
 import { InputForm } from './components/InputForm';
@@ -56,6 +57,21 @@ function App() {
   const [hasCalculated, setHasCalculated] = useState(false);
 
   /**
+   * Auto-calculate whenever inputs change
+   * Provides real-time feedback to the user
+   */
+  useEffect(() => {
+    // Run the calculation
+    const calculationResults = simulate(inputs);
+    // Update results state
+    setResults(calculationResults);
+    // Mark that we've calculated at least once
+    if (!hasCalculated) {
+      setHasCalculated(true);
+    }
+  }, [inputs, hasCalculated]); // Re-run when inputs change
+
+  /**
    * Handle calculation button click
    * Runs the simulation and updates results
    */
@@ -78,81 +94,74 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      {/* Header Section */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center gap-3">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      {/* Compact Header Section */}
+      <header className="bg-white shadow-sm border-b flex-shrink-0">
+        <div className="max-w-7xl mx-auto px-4 py-3">
+          <div className="flex items-center gap-2">
             {/* Calculator icon */}
-            <Calculator className="w-8 h-8 text-blue-600" />
+            <Calculator className="w-6 h-6 text-blue-600" />
             {/* Main title */}
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-xl font-bold text-gray-900">
                 UK Investment Calculator
               </h1>
-              {/* Subtitle */}
-              <p className="text-sm text-gray-600 mt-1">
-                Project your investment growth with ISA and GIA tax treatment
-              </p>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Content Section */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Two-column layout on large screens, single column on small screens */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column: Input Form (1/3 width on large screens) */}
-          <div className="lg:col-span-1">
-            <InputForm
-              inputs={inputs} // Pass current inputs
-              onChange={handleInputChange} // Pass change handler
-              onCalculate={handleCalculate} // Pass calculate handler
-            />
-          </div>
+      {/* Main Content Section - Flex grow to fill remaining space */}
+      <main className="flex-1 overflow-hidden">
+        <div className="h-full max-w-7xl mx-auto px-4 py-4">
+          {/* Two-column layout - Fill full height */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full">
+            {/* Left Column: Input Form (1/3 width on large screens) */}
+            <div className="lg:col-span-4 overflow-y-auto">
+              <InputForm
+                inputs={inputs} // Pass current inputs
+                onChange={handleInputChange} // Pass change handler
+                onCalculate={handleCalculate} // Pass calculate handler
+              />
+            </div>
 
-          {/* Right Column: Results and Chart (2/3 width on large screens) */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Show results only after first calculation */}
-            {hasCalculated && results ? (
-              <>
-                {/* Chart showing portfolio growth */}
-                <Chart results={results} />
+            {/* Right Column: Results and Chart (2/3 width on large screens) */}
+            <div className="lg:col-span-8 overflow-y-auto">
+              {/* Show results immediately with auto-calculation */}
+              {hasCalculated && results ? (
+                <div className="space-y-4">
+                  {/* Chart showing portfolio growth */}
+                  <Chart results={results} />
 
-                {/* Results summary and table */}
-                <ResultsDisplay
-                  results={results}
-                  isGIA={inputs.tax_wrapper === 'GIA'} // Pass whether GIA for conditional rendering
-                />
-              </>
-            ) : (
-              // Show placeholder message before first calculation
-              <div className="bg-white p-12 rounded-lg shadow-md text-center">
-                <Calculator className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-gray-700 mb-2">
-                  Ready to Calculate
-                </h3>
-                <p className="text-gray-500">
-                  Enter your investment parameters and click "Calculate Projection" to see your results.
-                </p>
-              </div>
-            )}
+                  {/* Results summary and table */}
+                  <ResultsDisplay
+                    results={results}
+                    isGIA={inputs.tax_wrapper === 'GIA'} // Pass whether GIA for conditional rendering
+                  />
+                </div>
+              ) : (
+                // Show placeholder message (shouldn't show with auto-calc)
+                <div className="bg-white p-8 rounded-lg shadow-md text-center">
+                  <Calculator className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+                  <h3 className="text-lg font-semibold text-gray-700 mb-2">
+                    Loading...
+                  </h3>
+                  <p className="text-sm text-gray-500">
+                    Calculating your investment projection
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </main>
 
-      {/* Footer Section */}
-      <footer className="bg-white border-t border-gray-200 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="text-center text-sm text-gray-600">
-            <p className="mb-2">
-              <strong>Disclaimer:</strong> This calculator provides estimates based on your inputs.
-              Actual investment returns will vary. Past performance does not guarantee future results.
-            </p>
+      {/* Compact Footer Section */}
+      <footer className="bg-white border-t border-gray-200 flex-shrink-0">
+        <div className="max-w-7xl mx-auto px-4 py-2">
+          <div className="text-center text-xs text-gray-600">
             <p>
-              Tax rules and allowances change frequently. Consult with a qualified financial advisor
-              before making investment decisions.
+              <strong>Disclaimer:</strong> Estimates only. Tax rules change frequently. Consult a financial advisor.
             </p>
           </div>
         </div>
